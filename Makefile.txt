@@ -1,0 +1,16 @@
+CXX = g++
+CXXFLAGS = -Wall -std=c++11
+
+all: clock
+
+clock: main.o clock.o
+    $(CXX) $(CXXFLAGS) main.o clock.o -o clock
+
+main.o: main.cpp clock.h
+    $(CXX) $(CXXFLAGS) -c main.cpp
+
+clock.o: clock.cpp clock.h
+    $(CXX) $(CXXFLAGS) -c clock.cpp
+
+clean:
+    rm -f *.o clock
